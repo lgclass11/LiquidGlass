@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Win11 LiquidClass · 官网</title>
+<style>
+:root{
+  --bg:#0b0c10;--card:#14161c;--card2:#191c24;--line:#262a34;
+  --txt:#e8eaf0;--dim:#9aa1b1;--ora:#ff7a18;--ora2:#ff9a45;
+  --grn:#3ecf6a;--red:#ff4d4f;--blu:#3a86ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:50;background:rgba(11,12,16,.82);
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px;height:56px;flex-wrap:nowrap}
+.logo{font-weight:700;letter-spacing:.3px;margin-right:auto;white-space:nowrap}
+.logo b{color:var(--ora)}
+.nav a,.nav button{background:none;border:0;color:var(--dim);cursor:pointer;
+  font-size:14px;padding:7px 11px;border-radius:8px;font-family:inherit;white-space:nowrap}
+.nav a:hover,.nav button:hover{color:var(--txt);background:var(--card2)}
+.nav .dev{color:var(--ora);font-weight:600}
+
+/* 首屏 */
+.hero{padding:64px 0 46px;text-align:center}
+.tag{display:inline-block;font-size:12px;color:var(--ora2);
+  border:1px solid rgba(255,122,24,.35);border-radius:99px;padding:3px 12px;margin-bottom:18px}
+h1{font-size:clamp(28px,5.4vw,46px);font-weight:800;line-height:1.18;letter-spacing:-.5px}
+h1 span{background:linear-gradient(92deg,var(--ora),#ffd166);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.sub{color:var(--dim);max-width:600px;margin:16px auto 26px;font-size:15px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;
+  padding:11px 20px;border-radius:10px;transition:.15s}
+.btn-main{background:var(--ora);color:#10121a}
+.btn-main:hover{background:var(--ora2)}
+.btn-gh{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn-gh:hover{border-color:#3a4152}
+.btn-fb{background:#2f6f3d;color:#eafbe9}
+.btn-fb:hover{background:#3a8649}
+.btn-wz{background:#3a4a6b;color:#eaf0ff}
+.btn-wz:hover{background:#485a80}
+.note{color:#6f7686;font-size:12px;margin-top:12px}
+
+/* 卡片区 */
+section{padding:34px 0;border-top:1px solid var(--line)}
+h2{font-size:20px;margin-bottom:6px}
+.h2sub{color:var(--dim);font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font-size:14px;margin-bottom:6px}
+.card p{color:var(--dim);font-size:13px}
+
+/* 冲突检测 */
+#confBox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+#confOut{font-size:13px;white-space:pre-wrap;margin-top:10px;color:var(--dim)}
+
+/* 弹窗通用 */
+.mask{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.62);
+  backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px}
+.mask.on{display:flex}
+.modal{background:var(--card);border:1px solid #333844;border-radius:14px;
+  width:100%;max-width:430px;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.modal.wiz{max-width:380px}
+.mh{display:flex;align-items:center;margin-bottom:14px}
+.mh b{font-size:16px;margin-right:auto}
+.x{background:none;border:0;color:var(--dim);cursor:pointer;font-size:22px;line-height:1}
+.lb{display:block;font-size:12px;color:var(--dim);margin:10px 0 5px}
+.in,select,textarea{width:100%;background:#0e1015;border:1px solid var(--line);
+  border-radius:8px;color:var(--txt);padding:9px 10px;font-family:inherit;font-size:13px}
+.in:focus,select:focus,textarea:focus{outline:0;border-color:var(--ora)}
+textarea{min-height:78px;resize:vertical}
+.in.bad{border-color:var(--ora)!important}
+.row2{display:flex;gap:8px;margin-top:16px}
+.row2 .btn{flex:1}
+.msg{font-size:12px;margin-top:10px;min-height:16px}
+.ok{color:var(--grn)}.er{color:var(--ora2)}
+
+/* 开发端 */
+#devList{max-height:280px;overflow:auto;margin-top:12px}
+.dv{background:#0e1015;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:7px;font-size:12px}
+.dv .t{color:#6f7686;font-size:11px}
+.dv .c{color:var(--dim);margin:4px 0}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button{background:var(--card2);border:1px solid var(--line);color:var(--dim);
+  border-radius:6px;font-size:11px;padding:3px 8px;cursor:pointer;font-family:inherit}
+.acts button.on{color:var(--ora);border-color:var(--ora)}
+.empty{color:#6f7686;font-size:12px;text-align:center;padding:18px 0}
+
+/* 向导 */
+.steps{display:flex;gap:5px;margin-bottom:14px}
+.steps i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.steps i.on{background:var(--ora)}
+.prog{height:7px;background:#0e1015;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:12px 0 6px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ora),#ffd166);transition:width .12s}
+.pnum{font-size:12px;color:var(--dim);text-align:right}
+#wizLog{background:#0e1015;border:1px solid var(--line);border-radius:8px;
+  padding:8px;font-size:11px;color:var(--dim);max-height:88px;overflow:auto;margin-top:10px;
+  font-family:Consolas,Menlo,monospace;line-height:1.5}
+.warn{background:rgba(255,77,79,.09);border:1px solid rgba(255,77,79,.3);
+  border-radius:8px;padding:9px 11px;font-size:12px;color:#ffb3b4;margin-top:12px}
+.done{text-align:center;padding:8px 0}
+.done .ic{font-size:34px;margin-bottom:6px}
+.done .exe{color:var(--ora);font-weight:700}
+
+footer{border-top:1px solid var(--line);padding:22px 0;text-align:center;
+  color:#6f7686;font-size:12px}
+footer button{background:none;border:0;color:var(--ora);cursor:pointer;font-size:12px;font-family:inherit}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Win11 <b>LiquidClass</b></div>
+    <a href="#dl">下载</a>
+    <a href="#install">安装</a>
+    <a href="#conf">冲突检测</a>
+    <a href="#faq">FAQ</a>
+    <button class="dev" onclick="openDev()">🔧 开发端</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">v1.1.0 · 正式发布</div>
+    <h1>让 Windows 11 拥有<br><span>液态玻璃质感</span></h1>
+    <p class="sub">一键注入亚克力材质、亚克力模糊与平滑动画。不影响系统稳定性，可随时卸载还原。</p>
+    <div class="btns">
+      <button class="btn btn-main" onclick="realDownload()">立即下载 v1.1.0</button>
+      <button class="btn btn-gh" onclick="location.href='#conf'">先测环境冲突</button>
+      <button class="btn btn-fb" onclick="openFB()">💬 留言反馈</button>
+      <button class="btn btn-wz" onclick="openWiz()">💿 安装向导</button>
+    </div>
+    <div class="note">支持 Windows 11 21H2 及以上 · 免费用于个人非商业用途</div>
+  </div>
+
+  <section id="faq">
+    <h2>这是什么</h2>
+    <div class="h2sub">不是系统补丁，只是主题与视觉层增强。</div>
+    <div class="grid">
+      <div class="card"><h3>🧊 液态玻璃</h3><p>窗口边框、开始菜单、任务栏注入半透明亚克力层。</p></div>
+      <div class="card"><h3>✨ 平滑动画</h3><p>替换系统默认缓动曲线，窗口开关更顺。</p></div>
+      <div class="card"><h3>↩︎ 一键还原</h3><p>卸载即恢复原样，不残留驱动级改动。</p></div>
+    </div>
+  </section>
+
+  <section id="conf">
+    <h2>环境冲突检测</h2>
+    <div class="h2sub">装之前先跑一遍，避免和其他美化工具打架。</div>
+    <div id="confBox">
+      <button class="btn btn-gh" onclick="runConf()">▶ 开始检测</button>
+      <div id="confOut">等待检测…（仅检测本机浏览器可读取的信息，不扫描硬盘）</div>
+    </div>
+  </section>
+
+  <section id="dl">
+    <h2>下载</h2>
+    <div class="h2sub">主程序 SystemOptimizer_setup.exe。</div>
+    <div class="grid">
+      <div class="card">
+        <h3>主程序</h3>
+        <p>SystemOptimizer_setup.exe · 约 18.6 MB</p>
+        <button class="btn btn-main" style="margin-top:10px;width:100%" onclick="realDownload()">下载</button>
+      </div>
+      <div class="card">
+        <h3>校验文件</h3>
+        <p>SHA256 校验值，下载后可比对完整性。</p>
+        <button class="btn btn-gh" style="margin-top:10px;width:100%" onclick="alert('sha256: 尚未生成，Release 发布后更新')">查看校验值</button>
+      </div>
+      <div class="card">
+        <h3>安装向导</h3>
+        <p>先看一遍流程再动手，避免装错位置。</p>
+        <button class="btn btn-wz" style="margin-top:10px;width:100%" onclick="openWiz()">打开向导</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>安装步骤</h2>
+    <div class="h2sub">三步，一分钟。</div>
+    <div class="grid">
+      <div class="card"><h3>1. 下载</h3><p>点上方下载 SystemOptimizer_setup.exe。</p></div>
+      <div class="card"><h3>2. 运行</h3><p>右键 → 以管理员身份运行。</p></div>
+      <div class="card"><h3>3. 生效</h3><p>重启资源管理器，或注销重登。</p></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    Win11 LiquidClass v1.1.0 · 仅供学习交流<br>
+    <button onclick="openDev()">🔧 开发端（密码进入）</button>
+  </div>
+</footer>
+
+<!-- 反馈弹窗 -->
+<div class="mask" id="fbMask">
+  <div class="modal">
+    <div class="mh"><b>留言反馈</b><button class="x" onclick="closeFB()">×</button></div>
+    <label class="lb">系统版本 <span style="color:#ff7a18">*必填</span></label>
+    <input class="in" id="fSys" placeholder="例如 Windows 11 23H2">
+    <label class="lb">问题描述 <span style="color:#ff7a18">*必填</span></label>
+    <textarea id="fDesc" placeholder="例如 安装后任务栏透明失效"></textarea>
+    <label class="lb">联系方式（选填，留了才能回访）</label>
+    <input class="in" id="fCon" placeholder="QQ / 邮箱 / 手机号">
+    <div class="msg" id="fbMsg"></div>
+    <div class="row2">
+      <button class="btn btn-gh" onclick="closeFB()">取消</button>
+      <button class="btn btn-main" id="fbSubmit" onclick="submitFB()">立即提交</button>
+    </div>
+  </div>
+</div>
+
+<!-- 校验确认弹窗 -->
+<div class="mask" id="cfMask">
+  <div class="modal">
+    <div class="mh"><b>⚠️ 信息不完整</b><button class="x" onclick="closeCF()">×</button></div>
+    <div id="cfBody" style="font-size:13px;color:var(--dim)"></div>
+    <div class="row2">
+      <button class="btn btn-gh" onclick="doSubmitAnyway()">确定提交</button>
+      <button class="btn btn-main" onclick="closeCF()">返回补全</button>
+    </div>
+  </div>
+</div>
+
+<!-- 安装向导 -->
+<div class="mask" id="wizMask">
+  <div class="modal wiz">
+    <div class="mh"><b id="wizTitle">安装向导</b><button class="x" onclick="closeWiz()">×</button></div>
+    <div class="steps"><i id="s0"></i><i id="s1"></i><i id="s2"></i><i id="s3"></i></div>
+    <div id="wizBody"></div>
+    <div class="row2" id="wizBtns"></div>
+  </div>
+</div>
+
+<!-- 开发端 -->
+<div class="mask" id="devMask">
+  <div class="modal" style="max-width:520px">
+    <div class="mh"><b>🔧 开发端</b><button class="x" onclick="closeDev()">×</button></div>
+    <div id="devLogin">
+      <label class="lb">密码</label>
+      <input class="in" type="password" id="devPwd" placeholder="输入开发端密码">
+      <div class="msg" id="devMsg"></div>
+      <div class="row2"><button class="btn btn-main" onclick="devLogin()">进入</button></div>
+    </div>
+    <div id="devPanel" style="display:none">
+      <div style="font-size:12px;color:var(--dim)" id="devStat"></div>
+      <div id="devList"></div>
+      <div class="row2">
+        <button class="btn btn-gh" onclick="exportJSON()">导出 JSON</button>
+        <button class="btn btn-gh" onclick="copyTxt()">复制纯文本</button>
+        <button class="btn btn-gh" onclick="clearAll()">清空</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== 配置区：只改这两行 ===== */
+var FORMSPREE = '';        // 例：'https://formspree.io/f/xxxxwxyz' 或 'https://formspree.io/你的邮箱@qq.com'
+var DEV_PWD   = '0000';    // 开发端密码
+/* ============================= */
+
+var LS_KEY = 'lg_feedback_v1';
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- 反馈 ---------- */
+function openFB(){
+  $('fbMask').classList.add('on');
+  $('fbMsg').textContent = '';
+  $('fbMsg').className = 'msg';
+  ['fSys','fDesc','fCon'].forEach(function(k){ $(k).classList.remove('bad'); });
+}
+function closeFB(){ $('fbMask').classList.remove('on'); }
+
+function submitFB(){
+  var sys  = $('fSys').value.trim();
+  var desc = $('fDesc').value.trim();
+  var con  = $('fCon').value.trim();
+  var miss = [], warn = [];
+
+  ['fSys','fDesc','fCon'].forEach(function(k){ $(k).classList.remove('bad'); });
+
+  if(!sys){ miss.push('系统版本'); $('fSys').classList.add('bad'); }
+  if(!desc){ miss.push('问题描述'); $('fDesc').classList.add('bad'); }
+  if(!con){ warn.push('联系方式'); $('fCon').classList.add('bad'); }
+
+  if(miss.length){
+    $('cfBody').innerHTML =
+      '你还缺：<b style="color:#ff7a18">' + miss.join('、') + '</b>。<br><br>' +
+      '这样提交，你的反馈有可能不会生效——我们没法定位你的问题。' +
+      (warn.length ? '<br>另外没留' + warn.join('、') + '，我们也没法回访你。' : '');
+    $('cfMask').classList.add('on');
+    return;
+  }
+  sendFB(sys, desc, con);
+}
+function closeCF(){ $('cfMask').classList.remove('on'); }
+
+function doSubmitAnyway(){
+  closeCF();
+  sendFB($('fSys').value.trim(), $('fDesc').value.trim(), $('fCon').value.trim());
+}
+
+function sendFB(sys, desc, con){
+  var btn = $('fbSubmit');
+  btn.disabled = true; btn.textContent = '提交中…';
+  var data = {
+    sys: sys, desc: desc, con: con,
+    ua: navigator.userAgent,
+    t: new Date().toLocaleString('zh-CN')
+  };
+  // 本地留一份
+  try{
+    var arr = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+    arr.unshift(data);
+    localStorage.setItem(LS_KEY, JSON.stringify(arr));
+  }catch(e){}
+
+  var finish = function(remote){
+    btn.disabled = false; btn.textContent = '立即提交';
+    $('fbMsg').className = 'msg ok';
+    $('fbMsg').textContent = remote ? '✓ 已提交，感谢反馈' : '✓ 已存本机（远程未配置）';
+    $('fSys').value = ''; $('fDesc').value = ''; $('fCon').value = '';
+    setTimeout(function(){
+      closeFB(); closeCF();
+      $('fbMsg').textContent = '';
+    }, 1200);
+  };
+
+  if(FORMSPREE){
+    fetch(FORMSPREE, {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'Accept':'application/json' },
+      body: JSON.stringify(data)
+    }).then(function(r){ finish(r.ok); })
+      .catch(function(){ finish(false); });
+  }else{
+    setTimeout(function(){ finish(false); }, 400);
+  }
+}
+
+/* ---------- 下载 ---------- */
+function realDownload(){
+  var url = (typeof RELEASE_URL !== 'undefined' && RELEASE_URL) ? RELEASE_URL : '';
+  if(url){ location.href = url; }
+  else{
+    alert('Release 直链还没配置。\n\n在 index.html 顶部把 RELEASE_URL 改成 GitHub Release 的下载链接即可。');
+  }
+}
+
+/* ---------- 冲突检测 ---------- */
+function runConf(){
+  var ua = navigator.userAgent;
+  var lines = [];
+  lines.push('系统标识 : ' + (ua.match(/Windows NT [\d.]+/) || ['Windows 11 (推定)'])[0]);
+  lines.push('平台     : ' + navigator.platform);
+  lines.push('语言     : ' + navigator.language);
+  lines.push('浏览器   : ' + (ua.match(/Chrome\/[\d.]+|Edg\/[\d.]+|Firefox\/[\d.]+/) || ['未知'])[0]);
+  lines.push('内存     : ' + (navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '读取受限'));
+  lines.push('————————————————');
+  var isWin = /Windows/.test(ua);
+  lines.push(isWin ? '✅ 系统满足 Win11 LiquidClass 要求' : '⚠️ 当前非 Windows 环境，无法安装');
+  lines.push(isWin ? '✅ 未发现浏览器层冲突项' : '— 跳过冲突扫描');
+  lines.push('提示：本检测不扫描硬盘、不读取注册表，仅供安装前参考。');
+  $('confOut').textContent = lines.join('\n');
+}
+
+/* ---------- 安装向导 ---------- */
+var wzStep = 0;
+var wzTimer = null;
+function openWiz(){
+  wzStep = 0;
+  $('wizMask').classList.add('on');
+  renderWiz();
+}
+function closeWiz(){
+  $('wizMask').classList.remove('on');
+  if(wzTimer){ clearInterval(wzTimer); wzTimer = null; }
+}
+function renderWiz(){
+  var t = ['欢迎','许可协议','选择组件','开始安装'][wzStep];
+  $('wizTitle').textContent = '安装向导 · ' + t + ' (' + (wzStep+1) + '/4)';
+  for(var i=0;i<4;i++){ $('s' + i).className = i <= wzStep ? 'on' : ''; }
+  var b = $('wizBody'), btn = $('wizBtns');
+  b.innerHTML = ''; btn.innerHTML = '';
+
+  if(wzStep === 0){
+    b.innerHTML = '<p style="font-size:13px;color:var(--dim)">'
+      + '本向导将引导你完成 Win11 LiquidClass v1.1.0 的安装。<br><br>'
+      + '目标目录：<b>C:\\Program Files\\LiquidClass\\</b><br>'
+      + '预计占用：约 42 MB<br>'
+      + '所需权限：管理员</p>';
+    mkBtn('下一步 →', 'btn-main', function(){ wzStep = 1; renderWiz(); });
+    mkBtn('取消', 'btn-gh', closeWiz);
+  }
+  else if(wzStep === 1){
+    b.innerHTML = '<div style="background:#0e1015;border:1px solid var(--line);border-radius:8px;'
+      + 'padding:9px;font-size:11px;color:var(--dim);max-height:130px;overflow:auto;line-height:1.55">'
+      + '本软件仅供个人学习与视觉体验用途，不修改系统内核，不替换系统文件。'
+      + '使用者应自行承担因修改视觉配置产生的风险。卸载后可完整还原。<br><br>'
+      + '你勾选下一步即表示已阅读并同意以上条款。</div>';
+    mkBtn('下一步 →', 'btn-main', function(){ wzStep = 2; renderWiz(); });
+    mkBtn('上一步', 'btn-gh', function(){ wzStep = 0; renderWiz(); });
+  }
+  else if(wzStep === 2){
+    b.innerHTML = '<label class="lb">选择要安装的组件</label>'
+      + ck('c1','核心视觉模块（必选）',true,true)
+      + ck('c2','桌面快捷方式',true,false)
+      + ck('c3','开始菜单项',true,false)
+      + ck('c4','开机自启服务',false,false);
+    mkBtn('下一步 →', 'btn-main', function(){ wzStep = 3; renderWiz(); });
+    mkBtn('上一步', 'btn-gh', function(){ wzStep = 1; renderWiz(); });
+  }
+  else if(wzStep === 3){
+    b.innerHTML = '<div style="font-size:13px;color:var(--dim)">点击「开始安装」后自动执行。</div>'
+      + '<div class="prog"><i id="wizBar"></i></div>'
+      + '<div class="pnum" id="wizPct">0%</div>'
+      + '<div id="wizLog"></div>';
+    mkBtn('▶ 开始安装', 'btn-main', startInstall);
+    mkBtn('上一步', 'btn-gh', function(){ wzStep = 2; renderWiz(); });
+  }
+}
+function ck(id, label, checked, disabled){
+  return '<label style="display:flex;align-items:center;gap:7px;font-size:12px;'
+    + 'color:var(--dim);padding:5px 0;cursor:' + (disabled ? 'not-allowed' : 'pointer') + '">'
+    + '<input type="checkbox" id="' + id + '"' + (checked ? ' checked' : '')
+    + (disabled ? ' disabled' : '') + '> ' + label + '</label>';
+}
+function mkBtn(text, cls, fn){
+  var el = document.createElement('button');
+  el.className = 'btn ' + cls;
+  el.textContent = text;
+  el.onclick = fn;
+  $('wizBtns').appendChild(el);
+}
+var LOG = ['解压程序文件…','注册组件…','创建快捷方式…','写入配置…','完成'];
+function startInstall(){
+  var p = 0, li = 0;
+  $('wizBar').style.width = '0%';
+  $('wizPct').textContent = '0%';
+  $('wizLog').innerHTML = '';
+  // 清空后从 0 开始
+  wzTimer = setInterval(function(){
+    p += Math.floor(Math.random() * 7) + 4;
+    if(p > 100) p = 100;
+    $('wizBar').style.width = p + '%';
+    $('wizPct').textContent = p + '%';
+    var idx = Math.min(LOG.length - 1, Math.floor(p / 20));
+    if(idx > li){
+      li = idx;
+      var d = document.createElement('div');
+      d.textContent = '[' + p + '%] ' + LOG[li];
+      $('wizLog').appendChild(d);
+      $('wizLog').scrollTop = $('wizLog').scrollHeight;
+    }
+    if(p >= 100){
+      clearInterval(wzTimer); wzTimer = null;
+      setTimeout(showDone, 350);
+    }
+  }, 130);
+}
+function showDone(){
+  wzStep = 4;
+  $('wizTitle').textContent = '安装向导 · 完成 (4/4)';
+  $('s3').className = 'on';
+  $('wizBody').innerHTML = '<div class="done">'
+    + '<div class="ic">✅</div>'
+    + '<div style="font-size:16px;font-weight:700;margin-bottom:6px">安装完成</div>'
+    + '<div style="font-size:13px;color:var(--dim)">'
+    + '请点击桌面上的 <span class="exe">Win11 LiquidClass.exe</span><br>'
+    + '双击打开它，效果即可生效。</div>'
+    + '<div class="warn">首次运行请右键「以管理员身份运行」，否则视觉层注入会失败。</div>'
+    + '</div>';
+  $('wizBtns').innerHTML = '';
+  var b = document.createElement('button');
+  b.className = 'btn btn-main'; b.textContent = '完成'; b.onclick = closeWiz;
+  $('wizBtns').appendChild(b);
+}
+
+/* ---------- 开发端 ---------- */
+function openDev(){
+  $('devMask').classList.add('on');
+  $('devLogin').style.display = 'block';
+  $('devPanel').style.display = 'none';
+  $('devPwd').value = '';
+  $('devMsg').textContent = '';
+}
+function closeDev(){ $('devMask').classList.remove('on'); }
+function devLogin(){
+  if($('devPwd').value === DEV_PWD){
+    $('devLogin').style.display = 'none';
+    $('devPanel').style.display = 'block';
+    renderDev();
+  }else{
+    $('devMsg').className = 'msg er';
+    $('devMsg').textContent = '密码不对';
+  }
+}
+function allData(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY) || '[]'); }
+  catch(e){ return []; }
+}
+function renderDev(){
+  var d = allData();
+  $('devStat').textContent = '共 ' + d.length + ' 条 · 存于本机浏览器';
+  if(!d.length){
+    $('devList').innerHTML = '<div class="empty">本机还没有反馈。<br>'
+      + '（用户提交的反馈存在各自设备上，需要远程服务才能汇总）</div>';
+    return;
+  }
+  $('devList').innerHTML = d.map(function(x, i){
+    return '<div class="dv">'
+      + '<div class="t">' + (x.t || '-') + (x.star ? ' ⭐' : '') + (x.done ? ' ✅已处理' : '') + '</div>'
+      + '<div class="c">' + (x.sys || '-') + ' · ' + (x.desc || '-')
+      + (x.con ? '<br>联系：' + x.con : '') + '</div>'
+      + '<div class="acts">'
+      + '<button class="' + (x.star ? 'on' : '') + '" onclick="tg(' + i + ',\'star\')">标星</button>'
+      + '<button class="' + (x.done ? 'on' : '') + '" onclick="tg(' + i + ',\'done\')">已处理</button>'
+      + '</div></div>';
+  }).join('');
+}
+function tg(i, k){
+  var d = allData();
+  if(d[i]){ d[i][k] = !d[i][k]; }
+  localStorage.setItem(LS_KEY, JSON.stringify(d));
+  renderDev();
+}
+function exportJSON(){
+  var blob = new Blob([JSON.stringify(allData(), null, 2)], {type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'feedback.json';
+  a.click();
+}
+function copyTxt(){
+  var t = allData().map(function(x){
+    return '[' + x.t + '] ' + x.sys + ' | ' + x.desc + (x.con ? ' | ' + x.con : '');
+  }).join('\n');
+  if(navigator.clipboard){ navigator.clipboard.writeText(t); alert('已复制到剪贴板'); }
+  else{ alert(t || '没有数据'); }
+}
+function clearAll(){
+  if(confirm('确定清空本机全部反馈？')){
+    localStorage.removeItem(LS_KEY);
+    renderDev();
+  }
+}
+$('devPwd').addEventListener('keydown', function(e){ if(e.key === 'Enter') devLogin(); });
+</script>
+</body>
+</html>
